@@ -18,12 +18,161 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+## edit.html
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f0f4f8;
+            padding: 50px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
 
+    <h1>Update Student Details</h1>
 
+    <form method="POST">
+        {% csrf_token %}
 
+        <input type="text" name="name"
+               value="{{ student.name }}" required>
+
+        <input type="email" name="email"
+               value="{{ student.email }}" required>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>
+```
+## index.html
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            color: #17365d;
+        }
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+        }
+        th {
+            background: #17365d;
+            color: white;
+        }
+        a {
+            color: blue;
+        }
+        .delete {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <h2>Add Student</h2>
+
+    <form method="POST" action="{% url 'add' %}">
+        {% csrf_token %}
+        <input type="text" name="name"
+               placeholder="Student Name" required>
+        <input type="email" name="email"
+               placeholder="Email Address" required>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <h2>Student Records</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                <a href="{% url 'update' student.id %}">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="{% url 'delete' student.id %}"
+                      style="display:inline;">
+                    {% csrf_token %}
+                    <button class="delete" type="submit">
+                        Delete
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No student records</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
+```
 ## OUTPUT
 
-
+![alt text](<Screenshot 2026-12-10 102547.png>)
 
 ## RESULT
 
